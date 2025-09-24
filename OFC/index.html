@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Erick Filmes - Produtora Audiovisual em São Paulo | Filmagem e Edição Profissional</title>
+  <meta name="description" content="Erick Filmes: Produtora audiovisual especializada em filmagem e edição de videoclipes, comerciais, eventos e conteúdo institucional. Baseada em São Paulo, transformamos suas ideias em realidade audiovisual com técnica e sensibilidade." />
+
+  <!-- Tipografia: Poppins Regular e Bold -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== Tema ===== */
+    :root{
+      /* Dark (padrão) */
+      --bg: #0b0b0c;
+      --text: #f2f2f2;
+      --muted: #b9b9b9;
+      --line: #242424;
+      --accent: #e7d6a8;
+      --accent-hover: #f0e2b8;
+      --card: #121214;
+      --card-hover: #1a1a1c;
+      --radius: 16px;
+      --maxw: 1120px;
+      --warm-accent: #d4a574;
+      --success: #4ade80;
+      --hover-border: #404040;
+      --icon-color: #ffffff;
+    }
+    [data-theme="light"]{
+      --bg: #fafafa;
+      --text: #111111;
+      --muted: #4e4e4e;
+      --line: #e6e6e6;
+      --accent: #2563eb;
+      --accent-hover: #3b82f6;
+      --card: #ffffff;
+      --card-hover: #f8f9fa;
+      --warm-accent: #d4a574;
+      --success: #16a34a;
+      --hover-border: #d1d5db;
+      --icon-color: #000000;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; background:var(--bg); color:var(--text);
+      font-family:"Poppins", system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Noto Sans", sans-serif;
+      line-height:1.45;
+      letter-spacing:-0.2px;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    a{color:inherit; text-decoration:none}
+    .container{width:100%; max-width:var(--maxw); margin-inline:auto; padding-inline:24px}
+
+    /* NAV */
+    .nav{position:sticky; top:0; z-index:40; backdrop-filter:saturate(1.2) blur(8px); background:color-mix(in srgb, var(--bg) 70%, transparent); border-bottom:1px solid var(--line)}
+    .nav-inner{display:flex; align-items:center; justify-content:space-between; padding:14px 0}
+    .brand{font-weight:700; letter-spacing:-0.2px}
+    .brand b{display:inline-block; padding:.22rem .6rem; border:1px solid var(--line); border-radius:999px; margin-right:.5rem}
+    .nav-links{display:flex; gap:18px; align-items:center}
+    .pill{font-size:.86rem; border:1px solid var(--line); border-radius:999px; padding:.35rem .7rem; color:var(--muted)}
+    .theme-toggle{display:inline-flex; align-items:center; gap:8px; border:1px solid var(--line); border-radius:999px; padding:.35rem .7rem; cursor:pointer; background:transparent; color:var(--text)}
+
+    /* HERO */
+    .hero{padding:72px 0 32px}
+    .hero-top{display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:20px}
+    .hero-hello{font-size:.95rem; color:var(--muted)}
+    .hero-cta{display:flex; gap:12px; align-items:center}
+    .btn{display:inline-flex; align-items:center; gap:10px; padding:.8rem 1.05rem; border-radius:12px; border:1px solid var(--line); background:transparent; color:var(--text); cursor:pointer; transition:all .25s ease; font-size:.9rem; font-weight:500; text-align:center; justify-content:center}
+    .btn:hover{transform:translateY(-1px); border-color:var(--hover-border); background:var(--card-hover)}
+    .btn.primary{background:linear-gradient(90deg, var(--accent), var(--accent-hover)); color:#0b0b0c; border-color:transparent; font-weight:600}
+    .btn.primary:hover{transform:translateY(-2px); background:linear-gradient(90deg, var(--accent-hover), var(--accent))}
+
+    .hero-title{font-weight:700; line-height:.96; font-size:clamp(42px, 8vw, 108px); letter-spacing:-0.6px; margin:8px 0}
+    .hero-sub{max-width:760px; color:var(--muted); font-size:1.05rem; margin-bottom:24px}
+    .hero-highlight{color:var(--accent); font-weight:600}
+    .divider{height:1px; background:var(--line); margin:44px 0}
+
+    /* GRID base */
+    .grid{display:grid; gap:22px}
+
+    /* EXPERIENCE / ABOUT */
+    .two-col{grid-template-columns:1fr}
+    @media (min-width: 960px){ .two-col{grid-template-columns:1fr 1fr} }
+    h2.section-title{font-size:clamp(26px,3vw,40px); margin:0 0 16px; font-weight:700}
+    .timeline{display:flex; flex-direction:column; gap:14px}
+    .exp{display:flex; justify-content:space-between; gap:12px; border:1px solid var(--line); border-radius:var(--radius); padding:16px; background:var(--card); transition:all .3s ease}
+    .exp:hover{background:var(--card-hover); border-color:var(--hover-border)}
+    .exp .role{font-weight:700; margin-bottom:8px; display:flex; align-items:center; gap:12px}
+    .exp .meta{color:var(--muted)}
+    .about{border:1px solid var(--line); border-radius:var(--radius); padding:22px; background:var(--card); color:var(--muted)}
+
+    /* SERVICES */
+    .services-grid{grid-template-columns:1fr}
+    @media (min-width:640px){.services-grid{grid-template-columns:1fr 1fr}}
+    @media (min-width:960px){.services-grid{grid-template-columns:1fr 1fr 1fr}}
+    .service-card{border:1px solid var(--line); border-radius:var(--radius); padding:24px; background:var(--card); transition:all .3s ease; text-align:center; display:flex; flex-direction:column; justify-content:space-between; min-height:200px}
+    .service-card:hover{background:var(--card-hover); border-color:var(--hover-border); transform:translateY(-2px)}
+    .service-icon{width:32px; height:32px; margin:0 auto 20px; color:var(--icon-color); transition:all .3s ease}
+    .service-card:hover .service-icon{transform:scale(1.1)}
+    .service-title{font-weight:700; margin-bottom:12px; font-size:1.1rem}
+    .service-desc{color:var(--muted); font-size:.9rem; margin-bottom:20px; flex-grow:1}
+
+    /* SERVICES CAROUSEL - Mobile Only */
+    .services-section{position:relative}
+    .services-carousel{position:relative; overflow:hidden; margin:0 60px; display:none}
+    .services-track{display:flex; gap:20px; transition:transform .5s ease; padding-bottom:10px}
+    .service-card-carousel{min-width:280px; max-width:320px; flex-shrink:0; border:1px solid var(--line); border-radius:var(--radius); padding:20px; background:var(--card); transition:all .3s ease; text-align:center; display:flex; flex-direction:column; justify-content:space-between; min-height:180px}
+    .service-card-carousel:hover{background:var(--card-hover); border-color:var(--hover-border); transform:translateY(-2px)}
+    .service-card-carousel .service-icon{width:28px; height:28px; margin:0 auto 16px; color:var(--icon-color); transition:all .3s ease}
+    .service-card-carousel:hover .service-icon{transform:scale(1.1)}
+    .service-card-carousel .service-title{font-weight:700; margin-bottom:10px; font-size:1rem}
+    .service-card-carousel .service-desc{color:var(--muted); font-size:.85rem; margin-bottom:16px; flex-grow:1; line-height:1.4}
+
+    /* WORKS CAROUSEL */
+    .works-section{position:relative}
+    .works-carousel{position:relative; overflow:hidden; margin:0 60px}
+    .works-track{display:flex; gap:20px; transition:transform .5s ease; padding-bottom:10px}
+    .work-card{min-width:320px; max-width:380px; flex-shrink:0; position:relative; overflow:hidden; border-radius:18px; border:1px solid var(--line); background:linear-gradient(180deg, color-mix(in srgb, var(--card) 92%, #000 8%), var(--card)); transition:all .3s ease}
+    .work-card:hover{transform:translateY(-4px); border-color:var(--hover-border)}
+    .work-media{aspect-ratio: 16/10; display:block; width:100%; background:#0a0a0a center/cover no-repeat}
+    .work-info{padding:12px 14px}
+    .work-tag{font-size:.9rem; color:var(--muted)}
+    .work-title{font-weight:700; margin-bottom:4px}
+    .work-desc{color:var(--muted); font-size:.85rem}
+
+    /* CAROUSEL CONTROLS - Side positioned */
+    .carousel-nav{position:absolute; top:50%; transform:translateY(-50%); width:40px; height:40px; background:var(--card); border:1px solid var(--line); border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all .3s ease; color:var(--text); z-index:10}
+    .carousel-nav:hover{background:var(--accent); color:#0b0b0c; border-color:var(--accent); transform:translateY(-50%) scale(1.1)}
+    .carousel-nav:disabled{opacity:.5; cursor:not-allowed}
+    .carousel-nav.prev{left:10px}
+    .carousel-nav.next{right:10px}
+
+    /* HERO media */
+    .hero-main{display:grid; grid-template-columns:1fr; gap:22px; align-items:start}
+    @media (min-width: 980px){ .hero-main{grid-template-columns:1.1fr .9fr} }
+    .hero-photo{margin:0}
+    .hero-media{width:100%; aspect-ratio:4/5; border-radius:18px; background:#0a0a0a center/cover no-repeat; }
+    .hero-caption{margin-top:8px; color:var(--muted); font-size:.95rem}
+
+    /* typing */
+    .typing{white-space:nowrap}
+    .caret{border-right:2px solid currentColor}
+    @keyframes blink{50%{border-color:transparent}}
+    .caret{animation:blink 1s step-end infinite}
+
+    /* TESTIMONIALS CAROUSEL */
+    .ts-section{position:relative}
+    .ts-wrap{position:relative; overflow:hidden; margin:0 60px}
+    .ts-track{display:flex; gap:16px; transition:transform .5s ease; padding-bottom:6px}
+    .ts-card{min-width: 320px; max-width:420px; flex-shrink:0; border:1px solid var(--line); border-radius:var(--radius); background:var(--card); padding:16px; transition:all .3s ease}
+    .ts-card:hover{background:var(--card-hover); border-color:var(--hover-border)}
+    .ts-head{font-weight:700}
+    .ts-role{color:var(--muted); font-size:.9rem}
+    .ts-quote{margin-top:8px; color:var(--muted)}
+
+    /* CONTACT FORM */
+    .contact-form{max-width:600px; margin:0 auto}
+    .form-group{margin-bottom:20px}
+    .form-label{display:block; margin-bottom:8px; font-weight:600; color:var(--text)}
+    .form-input{width:100%; padding:12px 16px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--text); font-family:inherit; transition:all .3s ease}
+    .form-input:focus{outline:none; border-color:var(--accent); background:var(--card-hover)}
+    .form-textarea{min-height:120px; resize:vertical}
+    .form-row{display:grid; grid-template-columns:1fr; gap:16px}
+    @media (min-width:640px){.form-row{grid-template-columns:1fr 1fr}}
+
+    /* CTA */
+    .cta{display:flex; align-items:center; justify-content:space-between; gap:16px; border:1px solid var(--line); border-radius:18px; padding:20px 18px; background:linear-gradient(0deg, color-mix(in srgb, var(--card) 90%, #000 10%), var(--card))}
+    .cta h3{font-size:clamp(20px, 2.6vw, 30px); margin:0}
+
+    /* FOOTER */
+    footer{padding:32px 0 60px; color:var(--muted)}
+    .footer-line{height:1px; background:var(--line); margin:20px 0 12px}
+    .footer-content{display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap}
+    .social-links{display:flex; gap:12px}
+    .social-link{width:40px; height:40px; border:1px solid var(--line); border-radius:8px; display:flex; align-items:center; justify-content:center; transition:all .3s ease; color:var(--text)}
+    .social-link:hover{background:var(--accent); color:#0b0b0c; border-color:var(--accent)}
+
+    /* REVEAL ANIMATIONS */
+    .reveal{opacity:0; transform:translateY(30px); transition:all .6s ease}
+    .reveal.in{opacity:1; transform:translateY(0)}
+    .reveal-delay-1{transition-delay:.1s}
+    .reveal-delay-2{transition-delay:.2s}
+    .reveal-delay-3{transition-delay:.3s}
+    .reveal-delay-4{transition-delay:.4s}
+    .reveal-delay-5{transition-delay:.5s}
+    .reveal-delay-6{transition-delay:.6s}
+    
+    /* MOBILE OPTIMIZATIONS - Clean & Spacious with proper margins */
+    @media (max-width: 768px) {
+      /* Container with better margins */
+      .container{padding-inline:16px}
+      
+      /* Navigation */
+      .nav-inner{padding:16px 0}
+      .nav-links{gap:14px}
+      .nav-links a{font-size:.88rem}
+      .pill{display:none}
+      .theme-toggle span{display:none}
+      .theme-toggle{padding:.3rem .6rem}
+      
+      /* Hero Section - More breathing room with margins */
+      .hero{padding:48px 0 40px}
+      .hero-top{flex-direction:column; align-items:stretch; gap:24px; margin-bottom:32px}
+      .hero-hello{text-align:center; font-size:.92rem; margin-bottom:8px}
+      .hero-cta{flex-direction:column; align-items:stretch; gap:14px; max-width:280px; margin:0 auto}
+      .btn{padding:.75rem 1.1rem; font-size:.88rem; min-height:48px}
+      
+      .hero-main{gap:32px; margin:0 12px} /* Added side margins */
+      .hero-title{font-size:clamp(36px, 12vw, 64px); text-align:center; margin:20px 0 24px; line-height:1.1}
+      .hero-sub{font-size:1rem; text-align:center; margin:0 auto 32px; max-width:90%}
+      .hero-photo{margin:0 8px} /* Added margins to photo */
+      .hero-caption{text-align:center; font-size:.9rem; margin-top:12px; padding:0 8px}
+      
+      /* Services - Switch to carousel on mobile */
+      .services-grid{display:none}
+      .services-carousel{display:block; margin:0 48px}
+      
+      /* Timeline and About - Better margins */
+      .two-col{gap:40px; margin:0 12px} /* Added side margins */
+      .exp{padding:18px; flex-direction:column; gap:10px; margin-bottom:6px}
+      .exp .role{flex-direction:column; align-items:flex-start; gap:10px; margin-bottom:8px}
+      .exp .role svg{width:20px; height:20px}
+      .about{padding:24px; margin-top:8px}
+      
+      /* Carousels - Better mobile experience */
+      .works-carousel{margin:0 48px}
+      .ts-wrap{margin:0 48px}
+      .work-card{min-width:290px; max-width:320px}
+      .ts-card{min-width:290px; max-width:320px; padding:18px}
+      .carousel-nav{width:38px; height:38px}
+      .carousel-nav.prev{left:4px}
+      .carousel-nav.next{right:4px}
+      .carousel-nav svg{width:18px; height:18px}
+      
+      /* Contact Form - Spacious design with margins */
+      .contact-form{padding:0 16px; margin:0 auto} /* Added side padding */
+      .form-row{grid-template-columns:1fr; gap:0}
+      .form-group{margin-bottom:24px}
+      .form-input{padding:14px 16px; font-size:.9rem; min-height:48px}
+      .form-textarea{min-height:110px}
+      .form-label{margin-bottom:10px; font-size:.9rem}
+      
+      /* CTA - Better mobile layout with margins */
+      .cta{flex-direction:column; text-align:center; padding:24px 20px; gap:20px; margin:8px 12px} /* Added side margins */
+      .cta h3{font-size:clamp(20px, 5vw, 26px); margin-bottom:8px}
+      .hero-cta{flex-direction:column; gap:12px; max-width:240px; margin:0 auto}
+      
+      /* Footer - Clean mobile footer */
+      footer{padding:40px 0 60px}
+      .footer-content{flex-direction:column; gap:20px; text-align:center}
+      .social-links{justify-content:center; gap:16px}
+      .social-link{width:44px; height:44px}
+      
+      /* Dividers - Better spacing */
+      .divider{margin:48px 12px} /* Added side margins */
+      
+      /* Section Titles - Centered and spaced with margins */
+      h2.section-title{text-align:center; margin-bottom:28px; font-size:clamp(24px, 6vw, 32px); padding:0 12px}
+      
+      /* General spacing improvements with margins */
+      section{margin-bottom:32px}
+      .grid{gap:20px}
+      
+      /* Specific section margins */
+      #services{margin:0 12px}
+      #about{margin:0 12px}
+      #contato{margin:0 12px}
+    }
+    
+    /* Extra small devices - Even cleaner */
+    @media (max-width: 480px) {
+      .container{padding-inline:12px}
+      
+      .hero{padding:36px 0 32px}
+      .hero-title{font-size:clamp(30px, 15vw, 52px); margin:16px 0 20px}
+      .hero-sub{font-size:.95rem; max-width:95%}
+      .hero-cta{max-width:260px}
+      .hero-main{margin:0 8px}
+      .hero-photo{margin:0 4px}
+      
+      .services-carousel{margin:0 36px}
+      .works-carousel{margin:0 36px}
+      .ts-wrap{margin:0 36px}
+      .work-card{min-width:270px; max-width:300px}
+      .ts-card{min-width:270px; max-width:300px}
+      .service-card-carousel{min-width:260px; max-width:300px; padding:18px}
+      
+      .btn{padding:.7rem 1rem; font-size:.85rem; min-height:44px}
+      
+      .divider{margin:40px 8px}
+      .two-col{margin:0 8px}
+      .cta{padding:20px 16px; margin:8px 8px}
+      .hero-cta{max-width:220px}
+      .contact-form{padding:0 12px}
+      
+      h2.section-title{padding:0 8px}
+      #services{margin:0 8px}
+      #about{margin:0 8px}
+      #contato{margin:0 8px}
+    }
+
+    [data-theme="light"] .btn.primary{ color:#ffffff; }
+    .work-video{width:100%;height:auto;display:block;aspect-ratio:16/10;object-fit:cover;background:#000}
+    .theme-ico{width:16px;height:16px;display:inline-block;vertical-align:middle}
+
+    /* SVG ICONS */
+    .icon{width:20px; height:20px; fill:currentColor}
+    .icon-lg{width:24px; height:24px}
+    .icon-service{width:32px; height:32px; stroke:currentColor; fill:none; stroke-width:1.5}
+    
+    /* Mobile icon adjustments */
+    @media (max-width: 768px) {
+      .icon{width:18px; height:18px}
+      .icon-service{width:30px; height:30px}
+    }
+    
+    @media (max-width: 480px) {
+      .icon{width:16px; height:16px}
+      .icon-service{width:28px; height:28px}
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top"> Erick&nbsp;Filmes</a>
+      <div class="nav-links">
+        <a href="#about">Sobre</a>
+        <a href="#services">Serviços</a>
+        <a href="#work">Portfólio</a>
+        <a href="#contato" class="pill">Disponível para freelance</a>
+        <button id="themeBtn" class="theme-toggle" aria-label="Alternar tema">
+          <svg class="theme-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <span class="hide-sm">Tema</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero container">
+      <div class="hero-top reveal">
+        <div class="hero-hello typing caret" id="hello"></div>
+        <div class="hero-cta">
+          <a class="btn" href="#work">Ver Portfólio</a>
+          <a class="btn primary" href="#contato">Solicitar Orçamento</a>
+        </div>
+      </div>
+
+      <div class="hero-main">
+        <div class="reveal reveal-delay-1">
+          <h1 class="hero-title">Erick<br/>Filmes</h1>
+          <p class="hero-sub">Transformamos <span class="hero-highlight">suas visões em realidade audiovisual</span> com técnica profissional e sensibilidade artística. De videoclipes a comerciais, cada projeto é uma história única contada através das lentes.</p>
+        </div>
+        <figure class="hero-photo reveal reveal-delay-2">
+          <div class="hero-media" style="background-image:url('imagens/IMG_4611.JPG')"></div>
+          <figcaption class="hero-caption">Filmmaker há mais de 2 anos, baseado em São Paulo. Especializado em unir técnica cinematográfica e narrativa visual para criar experiências audiovisuais marcantes e autênticas.</figcaption>
+        </figure>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- SERVICES -->
+      <section id="services" class="services-section">
+        <h2 class="section-title reveal">Nossos Serviços</h2>
+        
+        <!-- Desktop Grid -->
+        <div class="grid services-grid">
+          <div class="service-card reveal reveal-delay-1">
+            <div>
+              <svg class="service-icon icon-service" viewBox="0 0 24 24">
+                <path d="M23 7l-7 5 7 5V7z"/>
+                <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+              </svg>
+              <h3 class="service-title">Videoclipes</h3>
+              <p class="service-desc">Criação de videoclipes autorais que capturam a essência musical e visual do artista.</p>
+            </div>
+            <a class="btn" href="#contato">Solicitar Orçamento</a>
+          </div>
+          <div class="service-card reveal reveal-delay-2">
+            <div>
+              <svg class="service-icon icon-service" viewBox="0 0 24 24">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                <line x1="8" y1="21" x2="16" y2="21"/>
+                <line x1="12" y1="17" x2="12" y2="21"/>
+              </svg>
+              <h3 class="service-title">Comerciais</h3>
+              <p class="service-desc">Produção de conteúdo publicitário impactante para marcas e empresas.</p>
+            </div>
+            <a class="btn" href="#contato">Solicitar Orçamento</a>
+          </div>
+          <div class="service-card reveal reveal-delay-3">
+            <div>
+              <svg class="service-icon icon-service" viewBox="0 0 24 24">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                <polyline points="9,22 9,12 15,12 15,22"/>
+              </svg>
+              <h3 class="service-title">Institucional</h3>
+              <p class="service-desc">Vídeos corporativos que comunicam valores e fortalecem a identidade da empresa.</p>
+            </div>
+            <a class="btn" href="#contato">Solicitar Orçamento</a>
+          </div>
+          <div class="service-card reveal reveal-delay-4">
+            <div>
+              <svg class="service-icon icon-service" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+              <h3 class="service-title">Eventos</h3>
+              <p class="service-desc">Cobertura completa de eventos, casamentos e celebrações especiais.</p>
+            </div>
+            <a class="btn" href="#contato">Solicitar Orçamento</a>
+          </div>
+          <div class="service-card reveal reveal-delay-5">
+            <div>
+              <svg class="service-icon icon-service" viewBox="0 0 24 24">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+              </svg>
+              <h3 class="service-title">Edição</h3>
+              <p class="service-desc">Pós-produção profissional com color grading, motion graphics e finalização.</p>
+            </div>
+            <a class="btn" href="#contato">Solicitar Orçamento</a>
+          </div>
+          <div class="service-card reveal reveal-delay-6">
+            <div>
+              <svg class="service-icon icon-service" viewBox="0 0 24 24">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                <line x1="8" y1="21" x2="16" y2="21"/>
+                <line x1="12" y1="17" x2="12" y2="21"/>
+                <line x1="7" y1="8" x2="17" y2="8"/>
+                <line x1="7" y1="12" x2="17" y2="12"/>
+              </svg>
+              <h3 class="service-title">Conteúdo Digital</h3>
+              <p class="service-desc">Produção de conteúdo para redes sociais e plataformas digitais.</p>
+            </div>
+            <a class="btn" href="#contato">Solicitar Orçamento</a>
+          </div>
+        </div>
+
+        <!-- Mobile Carousel -->
+        <div class="services-carousel reveal reveal-delay-1">
+          <button class="carousel-nav prev" onclick="scrollServices(-1)" aria-label="Anterior">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15,18 9,12 15,6"/>
+            </svg>
+          </button>
+          <div class="services-track" id="servicesTrack">
+            <article class="service-card-carousel">
+              <div>
+                <svg class="service-icon icon-service" viewBox="0 0 24 24">
+                  <path d="M23 7l-7 5 7 5V7z"/>
+                  <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+                </svg>
+                <h3 class="service-title">Videoclipes</h3>
+                <p class="service-desc">Criação de videoclipes autorais que capturam a essência musical e visual do artista.</p>
+              </div>
+              <a class="btn" href="#contato">Solicitar Orçamento</a>
+            </article>
+            <article class="service-card-carousel">
+              <div>
+                <svg class="service-icon icon-service" viewBox="0 0 24 24">
+                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                  <line x1="8" y1="21" x2="16" y2="21"/>
+                  <line x1="12" y1="17" x2="12" y2="21"/>
+                </svg>
+                <h3 class="service-title">Comerciais</h3>
+                <p class="service-desc">Produção de conteúdo publicitário impactante para marcas e empresas.</p>
+              </div>
+              <a class="btn" href="#contato">Solicitar Orçamento</a>
+            </article>
+            <article class="service-card-carousel">
+              <div>
+                <svg class="service-icon icon-service" viewBox="0 0 24 24">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                  <polyline points="9,22 9,12 15,12 15,22"/>
+                </svg>
+                <h3 class="service-title">Institucional</h3>
+                <p class="service-desc">Vídeos corporativos que comunicam valores e fortalecem a identidade da empresa.</p>
+              </div>
+              <a class="btn" href="#contato">Solicitar Orçamento</a>
+            </article>
+            <article class="service-card-carousel">
+              <div>
+                <svg class="service-icon icon-service" viewBox="0 0 24 24">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                  <line x1="16" y1="2" x2="16" y2="6"/>
+                  <line x1="8" y1="2" x2="8" y2="6"/>
+                  <line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+                <h3 class="service-title">Eventos</h3>
+                <p class="service-desc">Cobertura completa de eventos, casamentos e celebrações especiais.</p>
+              </div>
+              <a class="btn" href="#contato">Solicitar Orçamento</a>
+            </article>
+            <article class="service-card-carousel">
+              <div>
+                <svg class="service-icon icon-service" viewBox="0 0 24 24">
+                  <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                  <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                </svg>
+                <h3 class="service-title">Edição</h3>
+                <p class="service-desc">Pós-produção profissional com color grading, motion graphics e finalização.</p>
+              </div>
+              <a class="btn" href="#contato">Solicitar Orçamento</a>
+            </article>
+            <article class="service-card-carousel">
+              <div>
+                <svg class="service-icon icon-service" viewBox="0 0 24 24">
+                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                  <line x1="8" y1="21" x2="16" y2="21"/>
+                  <line x1="12" y1="17" x2="12" y2="21"/>
+                  <line x1="7" y1="8" x2="17" y2="8"/>
+                  <line x1="7" y1="12" x2="17" y2="12"/>
+                </svg>
+                <h3 class="service-title">Conteúdo Digital</h3>
+                <p class="service-desc">Produção de conteúdo para redes sociais e plataformas digitais.</p>
+              </div>
+              <a class="btn" href="#contato">Solicitar Orçamento</a>
+            </article>
+          </div>
+          <button class="carousel-nav next" onclick="scrollServices(1)" aria-label="Próximo">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9,18 15,12 9,6"/>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <div class="divider"></div>
+
+      <!-- EXPERIENCE + ABOUT -->
+      <div class="grid two-col">
+        <div>
+          <h2 class="section-title reveal">Minha Jornada</h2>
+          <div class="timeline">
+            <div class="exp reveal reveal-delay-1">
+              <div>
+                <div class="role">
+                  
+                  O Início — Paixão pelo Audiovisual
+                </div>
+                <div class="meta">Dentro da igreja, ao me voluntariar no ministério de mídia, descobri o audiovisual e nasceu minha paixão por contar histórias em vídeo.</div>
+              </div>
+            </div>
+            <div class="exp reveal reveal-delay-2">
+              <div>
+                <div class="role">
+                  
+                  A Busca por Evolução
+                </div>
+                <div class="meta">Passei noites estudando e praticando, aperfeiçoando filmagem e edição, desenvolvendo um olhar mais técnico e cinematográfico.</div>
+              </div>
+            </div>
+            <div class="exp reveal reveal-delay-3">
+              <div>
+                <div class="role">
+                  
+                  Hoje — Erick Filmes
+                </div>
+                <div class="meta">À frente da Erick Filmes, uno técnica e sensibilidade para criar produções que conectam pessoas, marcas e públicos. Base em SP, BR.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="about">
+          <h2 class="section-title reveal">Sobre a Erick Filmes</h2>
+          <div class="about reveal reveal-delay-1">
+            <p><strong>Na Erick Filmes, transformamos ideias em imagens que contam histórias.</strong></p>
+            
+            <p>Com experiência consolidada em filmagem e edição, atuamos desde o set até a finalização, cuidando de cada detalhe para entregar produções com qualidade e impacto visual.</p>
+
+            <p><strong>Nosso diferencial:</strong> Trabalhamos tanto com equipamentos profissionais quanto com mobile, adaptando cada projeto à necessidade e orçamento do cliente.</p>
+
+            <p>De videoclipes a comerciais, de eventos a conteúdos autorais - cada projeto é uma oportunidade de criar algo único e memorável.</p>
+
+            <p><em>Base em São Paulo, BR, mas com criatividade sem fronteiras.</em></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- WORKS CAROUSEL -->
+      <section id="work" class="works-section">
+        <h2 class="section-title reveal">Portfólio</h2>
+        <div class="works-carousel reveal reveal-delay-1">
+          <button class="carousel-nav prev" onclick="scrollWorks(-1)" aria-label="Anterior">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15,18 9,12 15,6"/>
+            </svg>
+          </button>
+          <div class="works-track" id="worksTrack">
+            <article class="work-card">
+              <a href="#" aria-label="Projeto Barbearia WR">
+                <video class="work-video" src="videos/video1.mp4" poster="/imagens/portfolio/projeto-01.jpg" muted playsinline preload="metadata" loop autoplay></video>
+              </a>
+              <div class="work-info">
+                <div>
+                  <div class="work-title">Barbearia WR</div>
+                  <div class="work-desc">Comercial focado na tradição e modernidade da barbearia</div>
+                </div>
+                <div class="work-tag">Comercial</div>
+              </div>
+            </article>
+            <article class="work-card">
+              <a href="#" aria-label="Projeto Construtora Micura">
+                <video class="work-video" src="videos/video2.mp4" poster="/imagens/portfolio/projeto-02.jpg" muted playsinline preload="metadata" loop autoplay></video>
+              </a>
+              <div class="work-info">
+                <div>
+                  <div class="work-title">Construtora Micura</div>
+                  <div class="work-desc">Vídeo institucional destacando qualidade e confiança</div>
+                </div>
+                <div class="work-tag">Institucional</div>
+              </div>
+            </article>
+            <article class="work-card">
+              <a href="#" aria-label="Projeto Brothers Barbearia">
+                <video class="work-video" src="videos/video3.mp4" poster="/imagens/portfolio/projeto-03.jpg" muted playsinline preload="metadata" loop autoplay></video>
+              </a>
+              <div class="work-info">
+                <div>
+                  <div class="work-title">Brothers Barbearia</div>
+                  <div class="work-desc">Comercial dinâmico com foco na experiência do cliente</div>
+                </div>
+                <div class="work-tag">Comercial</div>
+              </div>
+            </article>
+            <article class="work-card">
+              <a href="#" aria-label="Projeto Igreja Burn">
+                <video class="work-video" src="videos/video4.mp4" poster="/imagens/portfolio/projeto-04.jpg" muted playsinline preload="metadata" loop autoplay></video>
+              </a>
+              <div class="work-info">
+                <div>
+                  <div class="work-title">Igreja Burn</div>
+                  <div class="work-desc">Filme emotivo sobre comunidade e fé</div>
+                </div>
+                <div class="work-tag">Filme</div>
+              </div>
+            </article>
+            <article class="work-card">
+              <a href="#" aria-label="Projeto Igreja Burn Criativo">
+                <video class="work-video" src="videos/video5.mp4" poster="/imagens/portfolio/projeto-05.jpg" muted playsinline preload="metadata" loop autoplay></video>
+              </a>
+              <div class="work-info">
+                <div>
+                  <div class="work-title">Igreja Burn</div>
+                  <div class="work-desc">Conteúdo criativo para redes sociais</div>
+                </div>
+                <div class="work-tag">Criativo</div>
+              </div>
+            </article>
+            <article class="work-card">
+              <a href="#" aria-label="Projeto Casamento">
+                <video class="work-video" src="videos/video6.mp4" poster="/imagens/portfolio/projeto-06.jpg" muted playsinline preload="metadata" loop autoplay></video>
+              </a>
+              <div class="work-info">
+                <div>
+                  <div class="work-title">Casamento</div>
+                  <div class="work-desc">Filme de casamento capturando momentos únicos</div>
+                </div>
+                <div class="work-tag">Filme</div>
+              </div>
+            </article>
+          </div>
+          <button class="carousel-nav next" onclick="scrollWorks(1)" aria-label="Próximo">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9,18 15,12 9,6"/>
+            </svg>
+          </button>
+        </div>
+        
+        <div style="text-align:center; margin-top:32px">
+          <a class="btn primary" href="#contato">Ver Mais Projetos</a>
+        </div>
+      </section>
+
+      <div class="divider"></div>
+
+      <!-- TESTEMUNHOS -->
+      <section class="ts-section">
+        <h2 class="section-title reveal">Feedbacks dos Clientes</h2>
+        <div class="ts-wrap reveal reveal-delay-1">
+          <button class="carousel-nav prev" onclick="scrollTestimonials(-1)" aria-label="Anterior">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15,18 9,12 15,6"/>
+            </svg>
+          </button>
+          <div class="ts-track" id="track">
+            <article class="ts-card">
+              <div class="ts-head">Lucas Andrade</div>
+              <div class="ts-role">Empresário</div>
+              <p class="ts-quote">"Contratei a Erick Filmes para um vídeo institucional da minha empresa. O resultado foi muito além do esperado, com imagens que realmente transmitiram a essência da marca. Profissionalismo e criatividade em cada frame."</p>
+            </article>
+            <article class="ts-card">
+              <div class="ts-head">Mariana Silva</div>
+              <div class="ts-role">Noiva</div>
+              <p class="ts-quote">"Tivemos a felicidade de ter o Erick registrando nosso casamento. Ele conseguiu captar cada detalhe e emoção do dia, e a edição ficou simplesmente inesquecível. Recomendo de olhos fechados!"</p>
+            </article>
+            <article class="ts-card">
+              <div class="ts-head">Fernanda Oliveira</div>
+              <div class="ts-role">Organizadora de Eventos</div>
+              <p class="ts-quote">"A cobertura que a Erick Filmes fez do nosso evento superou todas as expectativas. Cada momento foi registrado com profissionalismo e sensibilidade, entregando um material que valorizou ainda mais a experiência do público."</p>
+            </article>
+            <article class="ts-card">
+              <div class="ts-head">Rafael Santos</div>
+              <div class="ts-role">Músico</div>
+              <p class="ts-quote">"O videoclipe que o Erick produziu para minha música ficou incrível! Ele entendeu perfeitamente a vibe que eu queria transmitir e trouxe ideias criativas que elevaram o projeto a outro nível."</p>
+            </article>
+          </div>
+          <button class="carousel-nav next" onclick="scrollTestimonials(1)" aria-label="Próximo">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9,18 15,12 9,6"/>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <div class="divider"></div>
+
+      <!-- CONTACT FORM -->
+      <section id="contato">
+        <h2 class="section-title reveal" style="text-align:center">Vamos Criar Juntos?</h2>
+        <p class="reveal reveal-delay-1" style="text-align:center; color:var(--muted); margin-bottom:40px; max-width:600px; margin-left:auto; margin-right:auto">
+          Tem uma ideia? Conte para nós! Preencha o formulário abaixo ou entre em contato diretamente pelos nossos canais.
+        </p>
+        
+        <div class="contact-form reveal reveal-delay-2">
+          <form id="contactForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="name">Nome *</label>
+                <input class="form-input" type="text" id="name" name="name" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="email">E-mail *</label>
+                <input class="form-input" type="email" id="email" name="email" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="phone">Telefone</label>
+                <input class="form-input" type="tel" id="phone" name="phone">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="service">Tipo de Serviço</label>
+                <select class="form-input" id="service" name="service">
+                  <option value="">Selecione um serviço</option>
+                  <option value="videoclipe">Videoclipe</option>
+                  <option value="comercial">Comercial</option>
+                  <option value="institucional">Institucional</option>
+                  <option value="evento">Evento</option>
+                  <option value="edicao">Edição</option>
+                  <option value="conteudo-digital">Conteúdo Digital</option>
+                  <option value="outro">Outro</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="message">Mensagem *</label>
+              <textarea class="form-input form-textarea" id="message" name="message" placeholder="Conte-nos sobre seu projeto, prazos, orçamento e qualquer detalhe importante..." required></textarea>
+            </div>
+            <div style="text-align:center">
+              <button class="btn primary" type="submit">Enviar Mensagem</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- CTA FINAL -->
+        <div class="cta reveal reveal-delay-3">
+          <div>
+            <h3>Prefere um contato direto?</h3>
+            <p style="color:var(--muted); margin:8px 0 0">Estamos sempre disponíveis para conversar sobre seu próximo projeto.</p>
+          </div>
+          <div class="hero-cta">
+            <a class="btn primary" href="mailto:filmzerick@gmail.com">E-mail</a>
+            <a class="btn" href="https://instagram.com/oerickfilme" target="_blank" rel="noopener">Instagram</a>
+            <a class="btn" href="https://wa.me/5511967009307" target="_blank" rel="noopener" aria-label="WhatsApp">WhatsApp</a>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div class="footer-line"></div>
+    <div class="footer-content">
+      <div>© <span id="year"></span> Erick Filmes. Todos os direitos reservados.</div>
+      <div class="social-links">
+        <a href="https://instagram.com/oerickfilme" target="_blank" rel="noopener" class="social-link" aria-label="Instagram">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+        </a>
+        <a href="https://wa.me/5511967009307" target="_blank" rel="noopener" class="social-link" aria-label="WhatsApp">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+          </svg>
+        </a>
+        <a href="mailto:filmzerick@gmail.com" class="social-link" aria-label="E-mail">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+          </svg>
+        </a>
+        <a href="#top" class="social-link" aria-label="Voltar ao topo">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 15l-6-6-6 6"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:16px; font-size:.85rem">
+      <a href="#" style="color:var(--muted)">Política de Privacidade</a> • 
+      <a href="#" style="color:var(--muted)">Termos de Uso</a>
+    </div>
+  </footer>
+
+  <script>
+    // ===== Ano atual =====
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ===== Enhanced Reveal on scroll =====
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ 
+        if(e.isIntersecting){ 
+          e.target.classList.add('in'); 
+          io.unobserve(e.target);
+        } 
+      })
+    },{threshold:.1, rootMargin: '0px 0px -50px 0px'});
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // ===== Typing effect =====
+    const phrases = ["Olá, Eu sou o Erick!", "Bem-vindo a Erick Filmes!", "Vamos criar?", ""];
+    let phraseIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    const helloEl = document.getElementById('hello');
+
+    function typeEffect() {
+      const currentPhrase = phrases[phraseIndex];
+      
+      if (isDeleting) {
+        helloEl.textContent = currentPhrase.substring(0, charIndex - 1);
+        charIndex--;
+      } else {
+        helloEl.textContent = currentPhrase.substring(0, charIndex + 1);
+        charIndex++;
+      }
+
+      let typeSpeed = isDeleting ? 50 : 100;
+
+      if (!isDeleting && charIndex === currentPhrase.length) {
+        typeSpeed = 2000;
+        isDeleting = true;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+        typeSpeed = 500;
+      }
+
+      setTimeout(typeEffect, typeSpeed);
+    }
+
+    typeEffect();
+
+    // ===== Theme toggle =====
+    const themeBtn = document.getElementById('themeBtn');
+    const themeIcon = themeBtn.querySelector('svg');
+    
+    function updateThemeIcon(theme) {
+      if (theme === 'dark') {
+        themeIcon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+      } else {
+        themeIcon.innerHTML = '<circle cx="12" cy="12" r="5"/><path d="m12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>';
+      }
+    }
+    
+    themeBtn.addEventListener('click', () => {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', newTheme);
+      updateThemeIcon(newTheme);
+      localStorage.setItem('theme', newTheme);
+    });
+
+    // Load saved theme
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    updateThemeIcon(savedTheme);
+
+    // ===== Services Carousel =====
+    let servicesCurrentIndex = 0;
+    const servicesTrack = document.getElementById('servicesTrack');
+    const servicesCards = document.querySelectorAll('.service-card-carousel');
+    const servicesCardWidth = 300; // 280px + 20px gap
+
+    function scrollServices(direction) {
+      const containerWidth = servicesTrack.parentElement.offsetWidth;
+      const visibleCards = Math.floor(containerWidth / servicesCardWidth);
+      const maxIndex = Math.max(0, servicesCards.length - visibleCards);
+      
+      servicesCurrentIndex += direction;
+      servicesCurrentIndex = Math.max(0, Math.min(servicesCurrentIndex, maxIndex));
+      
+      const translateX = -servicesCurrentIndex * servicesCardWidth;
+      servicesTrack.style.transform = `translateX(${translateX}px)`;
+    }
+
+    // ===== Works Carousel =====
+    let worksCurrentIndex = 0;
+    const worksTrack = document.getElementById('worksTrack');
+    const worksCards = document.querySelectorAll('.work-card');
+    const worksCardWidth = 340; // 320px + 20px gap
+
+    function scrollWorks(direction) {
+      const containerWidth = worksTrack.parentElement.offsetWidth;
+      const visibleCards = Math.floor(containerWidth / worksCardWidth);
+      const maxIndex = Math.max(0, worksCards.length - visibleCards);
+      
+      worksCurrentIndex += direction;
+      worksCurrentIndex = Math.max(0, Math.min(worksCurrentIndex, maxIndex));
+      
+      const translateX = -worksCurrentIndex * worksCardWidth;
+      worksTrack.style.transform = `translateX(${translateX}px)`;
+    }
+
+    // ===== Testimonials navigation =====
+    let tsCurrentIndex = 0;
+    const tsTrack = document.getElementById('track');
+    const tsCards = document.querySelectorAll('.ts-card');
+    const tsCardWidth = 336; // 320px + 16px gap
+
+    function scrollTestimonials(direction) {
+      const containerWidth = tsTrack.parentElement.offsetWidth;
+      const visibleCards = Math.floor(containerWidth / tsCardWidth);
+      const maxIndex = Math.max(0, tsCards.length - visibleCards);
+      
+      tsCurrentIndex += direction;
+      tsCurrentIndex = Math.max(0, Math.min(tsCurrentIndex, maxIndex));
+      
+      const translateX = -tsCurrentIndex * tsCardWidth;
+      tsTrack.style.transform = `translateX(${translateX}px)`;
+    }
+
+    // ===== Form handling =====
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Get form data
+      const formData = new FormData(this);
+      const data = Object.fromEntries(formData);
+      
+      // Create mailto link
+      const subject = `Solicitação de Orçamento - ${data.service || 'Serviço Audiovisual'}`;
+      const body = `Olá Erick!
+
+Meu nome é ${data.name} e gostaria de solicitar um orçamento para um projeto audiovisual.
+
+Detalhes do contato:
+- E-mail: ${data.email}
+- Telefone: ${data.phone || 'Não informado'}
+- Tipo de serviço: ${data.service || 'Não especificado'}
+
+Mensagem:
+${data.message}
+
+Aguardo seu retorno!
+
+Atenciosamente,
+${data.name}`;
+
+      const mailtoLink = `mailto:filmzerick@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = mailtoLink;
+      
+      // Show success message
+      alert('Redirecionando para seu cliente de e-mail. Obrigado pelo contato!');
+    });
+
+    // ===== Smooth scrolling for anchor links =====
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // ===== Auto-resize carousels on window resize =====
+    window.addEventListener('resize', () => {
+      // Reset carousel positions on resize
+      servicesCurrentIndex = 0;
+      worksCurrentIndex = 0;
+      tsCurrentIndex = 0;
+      servicesTrack.style.transform = 'translateX(0px)';
+      worksTrack.style.transform = 'translateX(0px)';
+      tsTrack.style.transform = 'translateX(0px)';
+    });
+  </script>
+</body>
+</html>
+
